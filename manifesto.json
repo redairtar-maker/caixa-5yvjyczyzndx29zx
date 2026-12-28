@@ -1,26 +1,26 @@
 {
- "versao": "2026-12-28T15:13:34+00:00",
+ "versao": "2026-12-28T17:14:10+00:00",
  "data": "2026-12-28",
- "progresso": "18/34",
+ "progresso": "19/34",
  "novos": [
   {
-   "n": 18,
+   "n": 19,
    "tema": 5,
-   "titulo": "CNNs e visão computacional",
+   "titulo": "RNN, LSTM e modelos de sequência",
    "ideias": [
-    "Viés indutivo é dado que você não precisa coletar: localidade + peso compartilhado fazem o mesmo detector servir para todas as posições — no teste, pixels crus acertaram 11% com a barra em posição nunca vista e convolução + pooling global acertou 100%, com 1.792 parâmetros contra 77,1 milhões de uma camada densa equivalente.",
-    "Equivariância não é invariância: deslocar a entrada desloca o mapa de ativação (convolução), e quem descarta o onde é o pooling — ótimo para classificar, destrutivo para localizar; o campo receptivo (1+2 por camada 3x3, acelerado por stride/pooling) decide se a rede pode enxergar o objeto inteiro ou só textura.",
-    "Na prática, visão é reaproveitar: transfer learning de rede pré-treinada + augmentation que preserva o rótulo vencem treinar do zero com poucos dados; os erros que mordem são vazamento por augmentation antes da divisão, normalização/canais errados na entrada e resize que apaga o sinal — ViT/CLIP trocam o viés da convolução por atenção e muito mais dados."
+    "Gradiente no tempo é produto de T fatores e morre exponencial: nem w=1,5 com tanh escapa (7x10^-16 em 50 passos, porque cada passo saturado multiplica por (1-h^2) pequeno) — não é ajuste fino que resolve, é arquitetura com caminho aditivo ou atenção, que encurta o caminho para 1 salto.",
+    "A LSTM separa escrever, guardar e ler com portões e atualização aditiva da célula: no teste de memória com 49 distratores, a RNN simples foi sobrescrita e leu -0,985 do 0,73 guardado, a LSTM idealizada devolveu 0,730 exato — mas portão de esquecimento em 0,95, que parece quase aberto, guarda só 7,7% após 50 passos.",
+    "Recorrência custa sequencial (o passo t espera o t-1, sem paralelismo no tempo) e por isso perdeu o padrão de linguagem para o transformer, mas mantém estado fixo e custo constante por passo, perfil de fluxo contínuo no pendrive; e estado oculto opaco e sobrescrito é o oposto da memória de eventos auditável do Vérculo — o modelo processa, o caderno lembra."
    ]
   }
  ],
- "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+ "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
  "proximo": {
-  "n": 19,
+  "n": 20,
   "tema": 5,
-  "titulo": "RNN, LSTM e modelos de sequência"
+  "titulo": "Transformers em profundidade"
  },
  "arquivo": "repertorio.json",
- "bytes": 302780,
- "sha256": "fcd06929caa3933e52db16544c8e919154e1063570e2f919e605b46d86447550"
+ "bytes": 320733,
+ "sha256": "522728f61de19745c7d6f76975c690ee941b71c27d2b5e2ab151ba29d3b8b744"
 }

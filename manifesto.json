@@ -1,26 +1,26 @@
 {
- "versao": "2026-12-28T19:51:57+00:00",
+ "versao": "2026-12-28T21:15:32+00:00",
  "data": "2026-12-28",
- "progresso": "20/34",
+ "progresso": "21/34",
  "novos": [
   {
-   "n": 20,
+   "n": 21,
    "tema": 5,
-   "titulo": "Transformers em profundidade",
+   "titulo": "Como um LLM é treinado: pré-treino, instrução e preferência",
    "ideias": [
-    "O bloco é divisão de trabalho sobre um fluxo residual: atenção move informação entre posições, MLP processa cada posição sozinha e guarda a maior parte dos parâmetros (67% de cada camada; no modelo pequeno, o embedding é quase metade do total) — conhecimento factual mora nos pesos, sobretudo na MLP, e memória pessoal não pode morar aí.",
-    "A máscara causal isola o futuro de verdade (mudar o último token muda as saídas anteriores em exatamente 0, contra 12,6 sem máscara), e é esse zero que permite treinar todas as posições em paralelo; o RoPE codifica só distância relativa (mesmo produto interno com o par nas posições 10 ou 1010), então janela anunciada não é janela útil e extrapolar para distâncias não treinadas é o ponto frágil.",
-    "Contexto custa quadrático: a atenção cruza o custo das projeções perto de n = 4*d_model e o cache K/V de um modelo MHA de 24 camadas pede 768 MiB para 4096 tokens (192 MiB com GQA de 8 cabeças) — contexto longo não substitui busca, e o fluxo residual, como o estado oculto da RNN, é mesa de trabalho, não memória do Vérculo."
+    "Um LLM de conversa é três treinos com objetivos distintos: pré-treino prevê o próximo token em trilhões de tokens e guarda língua e conhecimento nos pesos (modelo base completa texto, não obedece instrução); SFT ensina o formato de conversa mascarando a perda da instrução, com uma fração minúscula dos dados (100 mil exemplos = 0,0025% de 2 trilhões de tokens); preferência (RLHF/DPO) ensina o desempate entre respostas plausíveis.",
+    "Escala é conta, não mistério: treinar custa ~6*N*D FLOPs e o ótimo de Chinchilla fica perto de 20 tokens por parâmetro, mas os modelos pequenos atuais são sobretreinados de propósito (centenas de tokens por parâmetro) para rodar barato — exatamente o câmbio que interessa ao pendrive.",
+    "Preferência molda comportamento, não injeta verdade: otimizar a recompensa aprendida além do ponto fiel produz bajulação, verbosidade e queda da qualidade real enquanto o proxy sobe (o termo KL e o beta do DPO são o freio); nenhum dos três atos dá memória pessoal auditável — a continuidade mora nos eventos fora do modelo."
    ]
   }
  ],
- "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+ "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21],
  "proximo": {
-  "n": 21,
+  "n": 22,
   "tema": 5,
-  "titulo": "Como um LLM é treinado: pré-treino, instrução e preferência"
+  "titulo": "Inferência local: quantização, contexto, velocidade e memória"
  },
  "arquivo": "repertorio.json",
- "bytes": 342125,
- "sha256": "7370e8b033250034febbe2b70c0915b1b246924a0c351b055e81e4229be769b1"
+ "bytes": 361133,
+ "sha256": "fc4ef3e660d8b5ec937388cf58f22157918feccfae34346e09eddfcecc381201"
 }

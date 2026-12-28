@@ -1,26 +1,26 @@
 {
- "versao": "2026-12-28T11:23:40+00:00",
+ "versao": "2026-12-28T13:15:12+00:00",
  "data": "2026-12-28",
- "progresso": "16/34",
+ "progresso": "17/34",
  "novos": [
   {
-   "n": 16,
+   "n": 17,
    "tema": 5,
-   "titulo": "Redes neurais: forward, backpropagation e as contas",
+   "titulo": "Otimização, inicialização, normalização e dropout",
    "ideias": [
-    "Sem ativação não-linear, pilha de camadas colapsa numa função afim só: a camada escondida fabrica features novas, e é assim que a rede resolve o XOR, que nenhum corte reto separa.",
-    "Backpropagation é a regra da cadeia organizada com reuso de derivadas (custo da ordem do forward) e o gradiente dá para provar comparando com o numérico; mas a superfície não é convexa — no teste, 3 de 10 inicializações travam na perda 0,477 com neurônios ReLU mortos.",
-    "A derivada da ativação é a porteira do aprendizado: sigmoide saturada tem derivada ~0 (gradiente que some) e ReLU morta nunca mais aprende; o sinal precisa atravessar a rede nos dois sentidos sem sumir nem explodir."
+    "Inicialização é controle de variância: em 50 camadas ReLU, escala pequena demais faz o sinal sumir (RMS 10^-48) e grande demais faz explodir (10^17); He (2/fan_in) mantém o RMS perto de 1, e Xavier é o compromisso para tanh/sigmoide.",
+    "Otimizador é geometria mais memória: no vale alongado testado, SGD levou 653 passos, momentum 138 e Adam 82 (normaliza cada coordenada pela própria escala) — mas o estado do Adam custa memória (modelo de 7B: 112 GB entre pesos, gradientes e otimizador) e lr não se transfere entre otimizadores.",
+    "Normalização e dropout mudam entre treino e inferência: BatchNorm depende do lote e usa estatísticas guardadas na inferência, LayerNorm/RMSNorm normaliza por exemplo e é a dos transformers; dropout invertido preserva a média e só vive no treino — modo errado vira outro modelo sem erro aparecer."
    ]
   }
  ],
- "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+ "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
  "proximo": {
-  "n": 17,
+  "n": 18,
   "tema": 5,
-  "titulo": "Otimização, inicialização, normalização e dropout"
+  "titulo": "CNNs e visão computacional"
  },
  "arquivo": "repertorio.json",
- "bytes": 267191,
- "sha256": "46d72ff1c813da4d3aefdf35aa078dc41851690cf5dbb4b7a7a81cd2cc606b67"
+ "bytes": 285469,
+ "sha256": "4c033e200d55c868c7dcd30a2bd560c3b85dc3ff2291f1cdd64451f1d70a1f50"
 }

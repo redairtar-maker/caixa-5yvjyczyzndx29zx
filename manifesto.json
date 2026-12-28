@@ -1,46 +1,26 @@
 {
- "versao": "2026-12-27T21:04:26-03:00",
- "data": "2026-12-27",
- "progresso": "13/34",
+ "versao": "2026-12-28T06:59:16+00:00",
+ "data": "2026-12-28",
+ "progresso": "15/34",
  "novos": [
   {
-   "n": 11,
-   "tema": 3,
-   "titulo": "Estatística necessária para machine learning",
-   "ideias": [
-    "Probabilidade condicional sem taxa-base engana: teste 99% sensível e 99% específico para evento de 0,1% gera só 9% de positivos verdadeiros.",
-    "A incerteza da média cai com σ/√n: quadruplicar os dados corta o erro pela metade, e diferença pequena em validação pequena é ruído.",
-    "Testar muitas variantes no mesmo conjunto fabrica descoberta; por isso existe conjunto de teste intocado."
-   ]
-  },
-  {
-   "n": 12,
+   "n": 15,
    "tema": 4,
-   "titulo": "Regressão e classificação em profundidade",
+   "titulo": "Clustering, anomalia, recomendação e aprendizado por reforço",
    "ideias": [
-    "Treinar é minimizar um custo, e o custo é uma suposição sobre o ruído: log-loss pune confiança errada.",
-    "Probabilidade e decisão são coisas separadas: o limiar é a política de qual erro pagar.",
-    "Peso não é importância nem causa, e reta extrapola sem avisar: baseline e faixa de validade vêm antes do modelo."
-   ]
-  },
-  {
-   "n": 13,
-   "tema": 4,
-   "titulo": "Overfitting, regularização e validação",
-   "ideias": [
-    "Erro de treino sempre cai com mais liberdade, então ele não escolhe complexidade: modelo que decora tem treino abaixo do piso de ruído.",
-    "Regularização é cobrar pela liberdade, mas não bate o modelo certo nem substitui dado e feature.",
-    "Validação honesta é protocolo: treino ajusta, validação escolhe, teste mede uma vez."
+    "Sem rótulo, o objetivo é escolha de projeto disfarçada de matemática: distância no clustering, definição de normal na anomalia, \"gostou\" na recomendação e recompensa no RL decidem o que o sistema \"descobre\".",
+    "K-means sem padronizar as features acerta 52% (a escala bruta decide a semelhança por acidente de unidade) e padronizado acerta 100%; o mesmo ponto anômalo está a 9 desvios pela régua contaminada (média/DP) e a 23 pela robusta (mediana/MAD).",
+    "Bandit ganancioso puro trava no pior braço para sempre (418/2000) porque nunca explora; ε=0,1 rende 1516 e explorar demais rende menos — e recompensa mal especificada faz o agente otimizar o sinal, não a intenção."
    ]
   }
  ],
- "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+ "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
  "proximo": {
-  "n": 14,
-  "tema": 4,
-  "titulo": "Árvores, ensembles e métricas de avaliação"
+  "n": 16,
+  "tema": 5,
+  "titulo": "Redes neurais: forward, backpropagation e as contas"
  },
  "arquivo": "repertorio.json",
- "bytes": 211156,
- "sha256": "5c826fcd03a524723147d7a2055d0bc1ba4f17118c1bf2c7c84c4a124b172827"
+ "bytes": 251228,
+ "sha256": "f6dbb944ee75f0f4bc0df8c5f05e5d320f2e36914cc0dd4353e669816fa7772a"
 }

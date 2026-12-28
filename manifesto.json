@@ -1,26 +1,26 @@
 {
- "versao": "2026-12-28T13:15:12+00:00",
+ "versao": "2026-12-28T15:13:34+00:00",
  "data": "2026-12-28",
- "progresso": "17/34",
+ "progresso": "18/34",
  "novos": [
   {
-   "n": 17,
+   "n": 18,
    "tema": 5,
-   "titulo": "Otimização, inicialização, normalização e dropout",
+   "titulo": "CNNs e visão computacional",
    "ideias": [
-    "Inicialização é controle de variância: em 50 camadas ReLU, escala pequena demais faz o sinal sumir (RMS 10^-48) e grande demais faz explodir (10^17); He (2/fan_in) mantém o RMS perto de 1, e Xavier é o compromisso para tanh/sigmoide.",
-    "Otimizador é geometria mais memória: no vale alongado testado, SGD levou 653 passos, momentum 138 e Adam 82 (normaliza cada coordenada pela própria escala) — mas o estado do Adam custa memória (modelo de 7B: 112 GB entre pesos, gradientes e otimizador) e lr não se transfere entre otimizadores.",
-    "Normalização e dropout mudam entre treino e inferência: BatchNorm depende do lote e usa estatísticas guardadas na inferência, LayerNorm/RMSNorm normaliza por exemplo e é a dos transformers; dropout invertido preserva a média e só vive no treino — modo errado vira outro modelo sem erro aparecer."
+    "Viés indutivo é dado que você não precisa coletar: localidade + peso compartilhado fazem o mesmo detector servir para todas as posições — no teste, pixels crus acertaram 11% com a barra em posição nunca vista e convolução + pooling global acertou 100%, com 1.792 parâmetros contra 77,1 milhões de uma camada densa equivalente.",
+    "Equivariância não é invariância: deslocar a entrada desloca o mapa de ativação (convolução), e quem descarta o onde é o pooling — ótimo para classificar, destrutivo para localizar; o campo receptivo (1+2 por camada 3x3, acelerado por stride/pooling) decide se a rede pode enxergar o objeto inteiro ou só textura.",
+    "Na prática, visão é reaproveitar: transfer learning de rede pré-treinada + augmentation que preserva o rótulo vencem treinar do zero com poucos dados; os erros que mordem são vazamento por augmentation antes da divisão, normalização/canais errados na entrada e resize que apaga o sinal — ViT/CLIP trocam o viés da convolução por atenção e muito mais dados."
    ]
   }
  ],
- "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+ "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
  "proximo": {
-  "n": 18,
+  "n": 19,
   "tema": 5,
-  "titulo": "CNNs e visão computacional"
+  "titulo": "RNN, LSTM e modelos de sequência"
  },
  "arquivo": "repertorio.json",
- "bytes": 285469,
- "sha256": "4c033e200d55c868c7dcd30a2bd560c3b85dc3ff2291f1cdd64451f1d70a1f50"
+ "bytes": 302780,
+ "sha256": "fcd06929caa3933e52db16544c8e919154e1063570e2f919e605b46d86447550"
 }

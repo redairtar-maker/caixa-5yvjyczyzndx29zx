@@ -1,0 +1,46 @@
+{
+ "versao": "2026-12-27T21:04:26-03:00",
+ "data": "2026-12-27",
+ "progresso": "13/34",
+ "novos": [
+  {
+   "n": 11,
+   "tema": 3,
+   "titulo": "Estatística necessária para machine learning",
+   "ideias": [
+    "Probabilidade condicional sem taxa-base engana: teste 99% sensível e 99% específico para evento de 0,1% gera só 9% de positivos verdadeiros.",
+    "A incerteza da média cai com σ/√n: quadruplicar os dados corta o erro pela metade, e diferença pequena em validação pequena é ruído.",
+    "Testar muitas variantes no mesmo conjunto fabrica descoberta; por isso existe conjunto de teste intocado."
+   ]
+  },
+  {
+   "n": 12,
+   "tema": 4,
+   "titulo": "Regressão e classificação em profundidade",
+   "ideias": [
+    "Treinar é minimizar um custo, e o custo é uma suposição sobre o ruído: log-loss pune confiança errada.",
+    "Probabilidade e decisão são coisas separadas: o limiar é a política de qual erro pagar.",
+    "Peso não é importância nem causa, e reta extrapola sem avisar: baseline e faixa de validade vêm antes do modelo."
+   ]
+  },
+  {
+   "n": 13,
+   "tema": 4,
+   "titulo": "Overfitting, regularização e validação",
+   "ideias": [
+    "Erro de treino sempre cai com mais liberdade, então ele não escolhe complexidade: modelo que decora tem treino abaixo do piso de ruído.",
+    "Regularização é cobrar pela liberdade, mas não bate o modelo certo nem substitui dado e feature.",
+    "Validação honesta é protocolo: treino ajusta, validação escolhe, teste mede uma vez."
+   ]
+  }
+ ],
+ "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+ "proximo": {
+  "n": 14,
+  "tema": 4,
+  "titulo": "Árvores, ensembles e métricas de avaliação"
+ },
+ "arquivo": "repertorio.json",
+ "bytes": 211156,
+ "sha256": "5c826fcd03a524723147d7a2055d0bc1ba4f17118c1bf2c7c84c4a124b172827"
+}

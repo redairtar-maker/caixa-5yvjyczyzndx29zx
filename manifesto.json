@@ -1,26 +1,26 @@
 {
- "versao": "2026-12-28T17:14:10+00:00",
+ "versao": "2026-12-28T19:51:57+00:00",
  "data": "2026-12-28",
- "progresso": "19/34",
+ "progresso": "20/34",
  "novos": [
   {
-   "n": 19,
+   "n": 20,
    "tema": 5,
-   "titulo": "RNN, LSTM e modelos de sequência",
+   "titulo": "Transformers em profundidade",
    "ideias": [
-    "Gradiente no tempo é produto de T fatores e morre exponencial: nem w=1,5 com tanh escapa (7x10^-16 em 50 passos, porque cada passo saturado multiplica por (1-h^2) pequeno) — não é ajuste fino que resolve, é arquitetura com caminho aditivo ou atenção, que encurta o caminho para 1 salto.",
-    "A LSTM separa escrever, guardar e ler com portões e atualização aditiva da célula: no teste de memória com 49 distratores, a RNN simples foi sobrescrita e leu -0,985 do 0,73 guardado, a LSTM idealizada devolveu 0,730 exato — mas portão de esquecimento em 0,95, que parece quase aberto, guarda só 7,7% após 50 passos.",
-    "Recorrência custa sequencial (o passo t espera o t-1, sem paralelismo no tempo) e por isso perdeu o padrão de linguagem para o transformer, mas mantém estado fixo e custo constante por passo, perfil de fluxo contínuo no pendrive; e estado oculto opaco e sobrescrito é o oposto da memória de eventos auditável do Vérculo — o modelo processa, o caderno lembra."
+    "O bloco é divisão de trabalho sobre um fluxo residual: atenção move informação entre posições, MLP processa cada posição sozinha e guarda a maior parte dos parâmetros (67% de cada camada; no modelo pequeno, o embedding é quase metade do total) — conhecimento factual mora nos pesos, sobretudo na MLP, e memória pessoal não pode morar aí.",
+    "A máscara causal isola o futuro de verdade (mudar o último token muda as saídas anteriores em exatamente 0, contra 12,6 sem máscara), e é esse zero que permite treinar todas as posições em paralelo; o RoPE codifica só distância relativa (mesmo produto interno com o par nas posições 10 ou 1010), então janela anunciada não é janela útil e extrapolar para distâncias não treinadas é o ponto frágil.",
+    "Contexto custa quadrático: a atenção cruza o custo das projeções perto de n = 4*d_model e o cache K/V de um modelo MHA de 24 camadas pede 768 MiB para 4096 tokens (192 MiB com GQA de 8 cabeças) — contexto longo não substitui busca, e o fluxo residual, como o estado oculto da RNN, é mesa de trabalho, não memória do Vérculo."
    ]
   }
  ],
- "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+ "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
  "proximo": {
-  "n": 20,
+  "n": 21,
   "tema": 5,
-  "titulo": "Transformers em profundidade"
+  "titulo": "Como um LLM é treinado: pré-treino, instrução e preferência"
  },
  "arquivo": "repertorio.json",
- "bytes": 320733,
- "sha256": "522728f61de19745c7d6f76975c690ee941b71c27d2b5e2ab151ba29d3b8b744"
+ "bytes": 342125,
+ "sha256": "7370e8b033250034febbe2b70c0915b1b246924a0c351b055e81e4229be769b1"
 }

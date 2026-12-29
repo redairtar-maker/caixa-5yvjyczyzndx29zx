@@ -1,26 +1,26 @@
 {
- "versao": "2026-12-29T03:13:08+00:00",
+ "versao": "2026-12-29T05:14:23+00:00",
  "data": "2026-12-29",
- "progresso": "24/34",
+ "progresso": "25/34",
  "novos": [
   {
-   "n": 24,
-   "tema": 1,
-   "titulo": "Avaliação de IA: testes, benchmarks e alucinação",
+   "n": 25,
+   "tema": 6,
+   "titulo": "Identidade, MFA e menor privilégio",
    "ideias": [
-    "Toda avaliação de LLM é uma escolha disfarçada de medida — o que conta como acerto, em quais perguntas, julgado por quem, com quantas tentativas. Benchmark público é triagem (envelhece por contaminação, saturação e desvio de distribuição); aprovação de modelo, prompt ou adaptador é conjunto próprio, versionado, ponta a ponta e quebrado por categoria com custo, porque média alta pode esconder erro total justamente na categoria grave.",
-    "As contas que desmascaram número vazio: 80% em 100 perguntas é compatível com 71% a 87% (Wilson), então diferença de 2 pontos em amostra pequena é ruído; pass@1 de 20% vira pass@5 de 78% sem o modelo mudar; juiz-modelo com 85% de concordância com humanos cai para kappa 0,48 depois de descontar o acaso da taxa-base; e 20% de prova contaminada transforma desempenho real de 60% em placar de 68%.",
-    "Alucinação se separa em tipos com consertos diferentes — infidelidade à fonte, fato inventado sem fonte, memória falsa (afirmar passado que não está nos eventos, o erro mais grave para a continuidade) e confiança sem calibração. A ferramenta central é abstenção com custo declarado: na simulação rotulada, responder tudo acerta 69% e calar abaixo do limiar responde 63% das perguntas acertando 86% delas; para a Nina, \"não achei\" vale mais que lembrança inventada."
+    "Autenticação prova controle de um autenticador, não a pessoa nem a intenção: identidade se separa em identificação, autenticação, autorização e auditoria, e a força real da conta é definida também pela sessão (token ao portador, revogável, com step-up para ação grave) e pela recuperação, que é um login disfarçado e não pode ser mais fraca que o login que substitui.",
+    "A divisão que importa no MFA é resistência a phishing, não ter um código: SMS, TOTP e push são digitáveis/aprováveis e repassáveis em tempo real por página falsa (no TOTP testado, a janela ±1 aceita 3 códigos e, sem anti-replay, o mesmo código entra duas vezes), enquanto passkey/WebAuthn amarra a resposta à origem verdadeira — o NIST SP 800-63B-4 exige oferecer opção resistente a phishing no AAL2, e caminho fraco aberto ao lado do forte anula o ganho.",
+    "Menor privilégio limita o estrago depois da tomada: escopo por ação, recurso, tempo e contexto, negar por padrão e remover permissão não usada (no exemplo, 4 de 7 permissões eram excesso removível); para a Nina, identidade própria com escopos separados — pesquisar não é publicar, publicar não é ler o caderno, nada disso é apagar — porque delegação com escopo é o contrário de agir com a credencial inteira do dono."
    ]
   }
  ],
- "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24],
+ "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25],
  "proximo": {
-  "n": 25,
+  "n": 26,
   "tema": 6,
-  "titulo": "Identidade, MFA e menor privilégio"
+  "titulo": "Criptografia, hash, assinatura e backup"
  },
  "arquivo": "repertorio.json",
- "bytes": 411799,
- "sha256": "cf8347961a8116ac74e704665e1ad898b24ec0172f8fbeab5978e41833ec045e"
+ "bytes": 433582,
+ "sha256": "ac91bb48714641ca8da1804c3b3d28391303b8f8b21f5bff45a565d65abf33ab"
 }

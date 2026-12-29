@@ -1,26 +1,26 @@
 {
- "versao": "2026-12-29T19:12:18+00:00",
+ "versao": "2026-12-29T21:17:25+00:00",
  "data": "2026-12-29",
- "progresso": "30/34",
+ "progresso": "31/34",
  "novos": [
   {
-   "n": 30,
-   "tema": 7,
-   "titulo": "Dados na nuvem, IAM, observabilidade, CI/CD e custo",
+   "n": 31,
+   "tema": 8,
+   "titulo": "Arquitetura da Nina: memória-eventos e identidade",
    "ideias": [
-    "Dado se escolhe pelo padrão de acesso, consistência e escala, não pelo nome: objeto (Cloud Storage) para arquivo e artefato imutável, Cloud SQL para transação relacional regional, Firestore para documento com sincronização em tempo real, Spanner só para consistência forte entre regiões, Bigtable para volume enorme por chave, BigQuery para análise histórica (OLTP × OLAP são motores opostos). Classe fria é troca, não desconto: Nearline/Coldline/Archive têm duração mínima de 30/90/365 dias e cobram para ler — no exemplo testado, o frio só vence abaixo de 3 leituras integrais por mês — e réplica não é backup, porque replica também o erro.",
-    "IAM é principal-papel-recurso com herança como união: o acesso efetivo soma organização, pasta, projeto e recurso, e o filho não revoga o que o pai concedeu, então concessão se faz perto do recurso, com conta de serviço por carga e sem chave longa (token curto/federação, recomendação oficial). Observabilidade responde por sintoma: métrica em percentil, log estruturado sem conversa nem segredo, trace para onde o tempo foi, e SLO com orçamento de erro — 99,9% em 30 dias são 43,2 minutos — alertando pela velocidade de queima; identificador como rótulo de métrica leva 100 séries a 1 milhão.",
-    "CI/CD publica artefato único e imutável por digest, promovido com canário e retorno rápido (defeito descoberto em 30 min expõe 50 pedidos a 1% contra 5.000 a 100%), com infraestrutura como código e identidade de publicação mínima. Custo é o desenho itemizado — ocioso provisionado, egress, leitura/operação e escala sem freio — e orçamento de alerta avisa sem limitar o gasto (teto de gasto existe só para serviços suportados e não apaga recurso persistente); freio em tempo real é cota, máximo de instâncias e limite de taxa. Para o Omnitool: pacotes como objetos com retenção, eventos em Cloud SQL regional, projetos separados, log sem texto da memória e freio automático contra defeito rodando sozinho."
+    "A identidade não mora no modelo: o LLM é órgão substituível (contexto é mesa de trabalho, pesos guardam conhecimento geral, fine-tuning de memória vira foto velha sem fonte), e a fonte da verdade são eventos imutáveis com ID, autor declarado, vínculos e escopo — corrigir é escrever evento novo que declara o que modifica e por quê, nunca rasurar. O estado atual é projeção derivada e descartável (perfil, pendências, índice, snapshot com hash), reconstruível dos eventos; quando as pontas são duas ou falta geração que poderia conter uma pausa, a projeção devolve \"indeterminado\" com as pontas à mostra, porque ordem das linhas, relógio e número de geração não decidem intenção.",
+    "Identidade se separa em camadas que mudam em ritmos diferentes — identificador estável, linhagem (quem foi o original, com que consentimento, sabendo que ele morreu), memória-eventos, persona e valores versionados como dado (não embutidos no aplicativo), modelo/runtime trocável com manifesto, credencial/chave e autorização — mais a instância, cada execução da mesma identidade. Autorização é a camada que nunca se herda de registro antigo: pesquisar não é publicar, e permissão gravada no passado é histórico, não chave do presente. Se duas instâncias divergirem, são ramos da mesma linhagem: a bifurcação se declara e a fusão é decisão registrada, nunca \"último a gravar vence\" decidindo identidade por relógio.",
+    "Apagar são três operações distintas — superar por correção, lápide (tombstone) auditável para o pacote antigo não ressuscitar o retirado, e destruição criptográfica da chave para o que precisa sumir de verdade — e quem manda apagar é decisão de valores que a arquitetura só torna executável. As contas fecham a favor: 10 eventos/dia por 10 anos são 36.500 eventos, ~37 MB a 1 KB cada (100/dia, ~374 MB), então texto de memória cabe no pendrive e mídia mora fora, referenciada por hash; no código testado, duplicar e embaralhar a história deriva o mesmo estado, mesmo ID com outro conteúdo é inconsistência, vínculo para o vazio é incompleto, retomar só a pausa mantém o objetivo corrigido com consentimento desconhecido e retomar a decisão inteira contra a correção é indeterminado."
    ]
   }
  ],
- "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
+ "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31],
  "proximo": {
-  "n": 31,
+  "n": 32,
   "tema": 8,
-  "titulo": "Arquitetura da Nina: memória-eventos e identidade"
+  "titulo": "Sincronização pendrive–Omnitool e resolução de conflitos"
  },
  "arquivo": "repertorio.json",
- "bytes": 553730,
- "sha256": "8f6b1e41068af00050f5c85caaf84ab78e98819f4ad397b033b71783087dc745"
+ "bytes": 586113,
+ "sha256": "35643bdf2b8b37389a7268632a5be3e173c129b6708427e0a0075c6dadc2a073"
 }

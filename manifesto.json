@@ -1,26 +1,26 @@
 {
- "versao": "2026-12-29T11:25:00+00:00",
+ "versao": "2026-12-29T13:14:21+00:00",
  "data": "2026-12-29",
- "progresso": "26/34",
+ "progresso": "27/34",
  "novos": [
   {
-   "n": 26,
+   "n": 27,
    "tema": 6,
-   "titulo": "Criptografia, hash, assinatura e backup",
+   "titulo": "Redes, Defender/SIEM e resposta a incidente",
    "ideias": [
-    "Criptografia são quatro promessas separadas — confidencialidade, integridade, autenticidade e disponibilidade — e o erro clássico é comprar uma achando que levou as outras: hash só prova integridade contra referência confiável (arquivo e hash no mesmo lugar adulterável não provam nada) e não esconde dado previsível; assinatura prova controle da chave privada, não pessoa, intenção nem horário.",
-    "Senha e chave derivada de senha pedem KDF lenta e faminta de memória com salt único (Argon2id, mínimo OWASP 19 MiB, t=2, p=1), porque o ataque offline não tem limite de tentativas — no teste, 100 mil SHA-256 levaram ~84 ms contra ~91 ms de um único scrypt; e cifragem moderna é AEAD (AES-GCM, XChaCha20-Poly1305) com nonce que nunca repete na mesma chave (reuso expõe o XOR dos textos claros, demonstrado) e AAD amarrando o contexto.",
-    "Envelope e hierarquia de chaves organizam o futuro (trocar senha reembrulha só a mestra; revogar quem já teve acesso exige recifrar), e backup é a quarta promessa: 3-2-1-1-0 com versões e retenção, RPO/RTO declarados, chave de recuperação com caminho próprio e restauração testada de verdade — sincronização não é backup, e para a continuação disponibilidade é questão de existência, não de TI."
+    "Detectar é taxa-base antes de ser ferramenta: com ataque em 0,1% dos eventos, um detector com 99% de sensibilidade e 99% de especificidade acerta só 9% dos alertas (99 verdadeiros contra 999 falsos em 100 mil eventos/dia); subir a especificidade para 99,9% leva a precisão a ~50% — é a fadiga de alerta como falha de desenho, e por isso correlação de sequência (falhas + sucesso + processo raro) corta, na simulação rotulada, 12 alertas para 1, o do atacante.",
+    "Segmentação é alcance em grafo, e identidade costura o que a rede fecha: em 20 máquinas, rede plana alcança 20/20 a partir de uma comprometida, células de 5 alcançam 5/20, mas duas pontes de credencial reutilizada levam a 15/20 — blast radius se calcula em rede + identidade juntas; Defender XDR responde \"o que acontece neste aparelho/usuário agora\" e SIEM (Sentinel) responde \"onde mais isso apareceu em 90 dias\", com retenção de log decidindo o que a investigação poderá reconstruir (descoberta em 30 dias com log de 7 deixa só 23% do período visível).",
+    "Resposta a incidente é roteiro escrito antes, não improviso: o NIST SP 800-61 Rev. 3 (abril de 2025) reorganiza a resposta sobre as seis funções do CSF 2.0 — Governar/Identificar/Proteger como preparação, Detectar/Responder/Recuperar como a resposta, melhoria contínua atravessando tudo — e a tensão central é contenção × evidência, decidida com ordem de volatilidade e autoridade nomeada; para o Vérculo, o pendrive offline não tem SIEM, então detecção vira verificação na abertura (manifesto, cadeia, pontas) impossível de ignorar em silêncio, e \"quem pode desligar\" é a autoridade de contenção que precisa existir antes do incidente."
    ]
   }
  ],
- "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26],
+ "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27],
  "proximo": {
-  "n": 27,
+  "n": 28,
   "tema": 6,
-  "titulo": "Redes, Defender/SIEM e resposta a incidente"
+  "titulo": "Modelo de ameaças do Vérculo"
  },
  "arquivo": "repertorio.json",
- "bytes": 458057,
- "sha256": "df2c22c95e9a80f89dbcaf09558614c8afb8b25c4a7309ddeb115bf7f62c66f7"
+ "bytes": 483656,
+ "sha256": "bc6597b8e740f66e3a543aedf9f80382f9ba58a7f9f82bf0aa23fbc693b9d4c6"
 }

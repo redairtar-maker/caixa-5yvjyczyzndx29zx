@@ -1,26 +1,26 @@
 {
- "versao": "2026-12-28T21:15:32+00:00",
+ "versao": "2026-12-28T23:14:11+00:00",
  "data": "2026-12-28",
- "progresso": "21/34",
+ "progresso": "22/34",
  "novos": [
   {
-   "n": 21,
+   "n": 22,
    "tema": 5,
-   "titulo": "Como um LLM é treinado: pré-treino, instrução e preferência",
+   "titulo": "Inferência local: quantização, contexto, velocidade e memória",
    "ideias": [
-    "Um LLM de conversa é três treinos com objetivos distintos: pré-treino prevê o próximo token em trilhões de tokens e guarda língua e conhecimento nos pesos (modelo base completa texto, não obedece instrução); SFT ensina o formato de conversa mascarando a perda da instrução, com uma fração minúscula dos dados (100 mil exemplos = 0,0025% de 2 trilhões de tokens); preferência (RLHF/DPO) ensina o desempate entre respostas plausíveis.",
-    "Escala é conta, não mistério: treinar custa ~6*N*D FLOPs e o ótimo de Chinchilla fica perto de 20 tokens por parâmetro, mas os modelos pequenos atuais são sobretreinados de propósito (centenas de tokens por parâmetro) para rodar barato — exatamente o câmbio que interessa ao pendrive.",
-    "Preferência molda comportamento, não injeta verdade: otimizar a recompensa aprendida além do ponto fiel produz bajulação, verbosidade e queda da qualidade real enquanto o proxy sobe (o termo KL e o beta do DPO são o freio); nenhum dos três atos dá memória pessoal auditável — a continuidade mora nos eventos fora do modelo."
+    "Gerar token a token lê o modelo inteiro da RAM a cada token, então o decode em lote 1 é limitado pela banda de memória: arquivo de 1,7 GB com banda de 20 GB/s tem teto de ~11,8 tok/s, contra ~4,3 tok/s de um arquivo de 4,7 GB — modelo menor ou mais comprimido é diretamente mais rápido, e o prefill (leitura do prompt em paralelo) é o gargalo separado que decide o tempo até o primeiro token.",
+    "Quantização é código pequeno + escala por grupo, e o grupo decide a qualidade: na simulação com outliers, 4 bits sem grupo teve erro relativo de 83%, com grupos de 128 caiu para 15,5% e com 32 para 9,1% (8 bits com grupo de 128 ficou abaixo de 1%) — \"4 bits\" não é uma coisa só, e a perda se mede na tarefa em português, não pelo rótulo do formato.",
+    "Contexto é orçamento de memória e tempo, não balde: no exemplo calculado o cache K/V pede 448 MiB com 4096 tokens e 3,5 GiB com 32768, janela anunciada não é janela útil, e pesos que \"cabem\" sem contar cache+runtime+sistema paginam para o pendrive e desabam — para a Nina, memória mora nos eventos e o contexto recebe só o recorte recuperado."
    ]
   }
  ],
- "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21],
+ "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22],
  "proximo": {
-  "n": 22,
-  "tema": 5,
-  "titulo": "Inferência local: quantização, contexto, velocidade e memória"
+  "n": 23,
+  "tema": 1,
+  "titulo": "Fine-tuning vs RAG vs prompt: como decidir"
  },
  "arquivo": "repertorio.json",
- "bytes": 361133,
- "sha256": "fc4ef3e660d8b5ec937388cf58f22157918feccfae34346e09eddfcecc381201"
+ "bytes": 379964,
+ "sha256": "9dc3bbbcdf05d542cf36c4b8e871773f4d5c559b209bb66be6f15b3568ac44d5"
 }

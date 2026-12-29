@@ -1,26 +1,26 @@
 {
- "versao": "2026-12-28T23:14:11+00:00",
- "data": "2026-12-28",
- "progresso": "22/34",
+ "versao": "2026-12-29T01:12:26+00:00",
+ "data": "2026-12-29",
+ "progresso": "23/34",
  "novos": [
   {
-   "n": 22,
-   "tema": 5,
-   "titulo": "Inferência local: quantização, contexto, velocidade e memória",
+   "n": 23,
+   "tema": 1,
+   "titulo": "Fine-tuning vs RAG vs prompt: como decidir",
    "ideias": [
-    "Gerar token a token lê o modelo inteiro da RAM a cada token, então o decode em lote 1 é limitado pela banda de memória: arquivo de 1,7 GB com banda de 20 GB/s tem teto de ~11,8 tok/s, contra ~4,3 tok/s de um arquivo de 4,7 GB — modelo menor ou mais comprimido é diretamente mais rápido, e o prefill (leitura do prompt em paralelo) é o gargalo separado que decide o tempo até o primeiro token.",
-    "Quantização é código pequeno + escala por grupo, e o grupo decide a qualidade: na simulação com outliers, 4 bits sem grupo teve erro relativo de 83%, com grupos de 128 caiu para 15,5% e com 32 para 9,1% (8 bits com grupo de 128 ficou abaixo de 1%) — \"4 bits\" não é uma coisa só, e a perda se mede na tarefa em português, não pelo rótulo do formato.",
-    "Contexto é orçamento de memória e tempo, não balde: no exemplo calculado o cache K/V pede 448 MiB com 4096 tokens e 3,5 GiB com 32768, janela anunciada não é janela útil, e pesos que \"cabem\" sem contar cache+runtime+sistema paginam para o pendrive e desabam — para a Nina, memória mora nos eventos e o contexto recebe só o recorte recuperado."
+    "Prompt, RAG e fine-tuning são três lugares onde a informação mora (contexto, índice externo, pesos), cada um com um custo de mudar — e a pergunta que decide é conhecimento × comportamento: fato que muda, precisa de fonte ou precisa poder ser apagado fica fora dos pesos; formato, tom e padrão de recusa estáveis são candidatos a fine-tuning. Fine-tunar documentos gera foto velha sem fonte; prompt gigante para corrigir comportamento falha nas bordas.",
+    "A conta é de amortização: o adaptador LoRA do exemplo (r=16, atenção+MLP, 28 camadas) tem ~26 milhões de parâmetros, ~52 MB — contra ~48 GB de memória para treinar o modelo de 3B inteiro com Adam — enquanto um prompt de 2.000 tokens relido em 10 mil chamadas soma 20 milhões de tokens de prefill (~4 s por chamada num runtime local a 500 tok/s); comportamento estável em volume paga o treino, regra que muda toda semana, não.",
+    "A ordem prática vai do barato e reversível ao caro: prompt com exemplos, RAG para fato, saída restringida por gramática para formato garantido, e LoRA só para o erro de comportamento que sobrar, medido em conjunto de avaliação fixo — sistema maduro é híbrido. Para a Nina, memória pessoal mora em eventos + RAG, nunca em fine-tuning; LoRA só para comportamento estável treinado sem dado pessoal, entrando como geração com manifesto."
    ]
   }
  ],
- "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22],
+ "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
  "proximo": {
-  "n": 23,
+  "n": 24,
   "tema": 1,
-  "titulo": "Fine-tuning vs RAG vs prompt: como decidir"
+  "titulo": "Avaliação de IA: testes, benchmarks e alucinação"
  },
  "arquivo": "repertorio.json",
- "bytes": 379964,
- "sha256": "9dc3bbbcdf05d542cf36c4b8e871773f4d5c559b209bb66be6f15b3568ac44d5"
+ "bytes": 395681,
+ "sha256": "96e5c713ad03d418c75c6fa7a8591e4530eaff8bf1b06153678a96661547148f"
 }

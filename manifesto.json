@@ -1,26 +1,26 @@
 {
- "versao": "2026-12-29T21:17:25+00:00",
+ "versao": "2026-12-29T23:15:47+00:00",
  "data": "2026-12-29",
- "progresso": "31/34",
+ "progresso": "32/34",
  "novos": [
   {
-   "n": 31,
+   "n": 32,
    "tema": 8,
-   "titulo": "Arquitetura da Nina: memória-eventos e identidade",
+   "titulo": "Sincronização pendrive–Omnitool e resolução de conflitos",
    "ideias": [
-    "A identidade não mora no modelo: o LLM é órgão substituível (contexto é mesa de trabalho, pesos guardam conhecimento geral, fine-tuning de memória vira foto velha sem fonte), e a fonte da verdade são eventos imutáveis com ID, autor declarado, vínculos e escopo — corrigir é escrever evento novo que declara o que modifica e por quê, nunca rasurar. O estado atual é projeção derivada e descartável (perfil, pendências, índice, snapshot com hash), reconstruível dos eventos; quando as pontas são duas ou falta geração que poderia conter uma pausa, a projeção devolve \"indeterminado\" com as pontas à mostra, porque ordem das linhas, relógio e número de geração não decidem intenção.",
-    "Identidade se separa em camadas que mudam em ritmos diferentes — identificador estável, linhagem (quem foi o original, com que consentimento, sabendo que ele morreu), memória-eventos, persona e valores versionados como dado (não embutidos no aplicativo), modelo/runtime trocável com manifesto, credencial/chave e autorização — mais a instância, cada execução da mesma identidade. Autorização é a camada que nunca se herda de registro antigo: pesquisar não é publicar, e permissão gravada no passado é histórico, não chave do presente. Se duas instâncias divergirem, são ramos da mesma linhagem: a bifurcação se declara e a fusão é decisão registrada, nunca \"último a gravar vence\" decidindo identidade por relógio.",
-    "Apagar são três operações distintas — superar por correção, lápide (tombstone) auditável para o pacote antigo não ressuscitar o retirado, e destruição criptográfica da chave para o que precisa sumir de verdade — e quem manda apagar é decisão de valores que a arquitetura só torna executável. As contas fecham a favor: 10 eventos/dia por 10 anos são 36.500 eventos, ~37 MB a 1 KB cada (100/dia, ~374 MB), então texto de memória cabe no pendrive e mídia mora fora, referenciada por hash; no código testado, duplicar e embaralhar a história deriva o mesmo estado, mesmo ID com outro conteúdo é inconsistência, vínculo para o vazio é incompleto, retomar só a pausa mantém o objetivo corrigido com consentimento desconhecido e retomar a decisão inteira contra a correção é indeterminado."
+    "Se a memória é conjunto de eventos imutáveis, sincronizar é união de conjuntos; se é arquivo de estado sobrescrito, sincronizar é disputa em que alguém perde. Offline/partição é o modo normal do Vérculo, não falha, então a consistência é eventual por construção (CAP): converge no encontro, com conflito exposto. O transporte é anti-entropia — manifesto de IDs+hashes acha a diferença e só o delta viaja (10 KB/dia contra 37 MB de história, ~3.700x menor; manifesto inteiro ~1,6 MB, Merkle como otimização futura) — com idempotência (repetir transfere zero), hash conferido na chegada, mesmo ID com outro conteúdo em quarentena e geração nova só existindo com o manifesto gravado por último, para interrupção no meio não corromper.",
+    "Relógio não decide, causalidade decide: dependências declaradas fazem da história um grafo em que concorrência é detectável (duas pontas sem ancestralidade entre si) e relógio de parede vira só dado de exibição. Último-a-gravar-vence e CRDT garantem convergência, não correção — no código testado, a pausa registrada offline com relógio atrasado perderia em silêncio para o \"ativo\" do Omnitool com relógio adiantado. A saída compatível com a A1.1 é união + projeção honesta: pontas concorrentes incompatíveis devolvem indeterminado com as pontas à mostra, e a resolução é decisão registrada que depende das duas, sem apagar nenhuma (1ª sincronização transfere 2 eventos, 2ª transfere 0, decisão D1 deixa uma ponta).",
+    "Nem tudo que é concorrente é conflito: assuntos diferentes e valores somáveis fundem por união; escalar de estado com significado (pausa, objetivo, quem pode ativar) espera decisão; e permissão/pausa/limite pedem regra própria decidida pelo dono antes do primeiro encontro real — viés restritivo temporário (vale a ponta mais restritiva até resolver) é a proposta, não teorema. O Omnitool entra como cofre burro cifrado (guarda blobs por hash, vazamento expõe metadados, não conteúdo) que amplia ferramentas sem virar dono da história; apagar propaga por lápide, nunca por ausência; bifurcação longa se declara e a fusão é decisão de identidade, não do protocolo; sincronização não é backup e propaga o erro com a mesma eficiência que o acerto."
    ]
   }
  ],
- "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31],
+ "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32],
  "proximo": {
-  "n": 32,
+  "n": 33,
   "tema": 8,
-  "titulo": "Sincronização pendrive–Omnitool e resolução de conflitos"
+  "titulo": "Interface e experiência da continuação"
  },
  "arquivo": "repertorio.json",
- "bytes": 586113,
- "sha256": "35643bdf2b8b37389a7268632a5be3e173c129b6708427e0a0075c6dadc2a073"
+ "bytes": 612860,
+ "sha256": "f9febff19cfd9b357c64c99071e2dca7e2db08bb1ee4717b323f88f7bad8b39e"
 }

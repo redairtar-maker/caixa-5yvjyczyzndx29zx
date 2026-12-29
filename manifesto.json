@@ -1,26 +1,26 @@
 {
- "versao": "2026-12-29T13:14:21+00:00",
+ "versao": "2026-12-29T15:13:31+00:00",
  "data": "2026-12-29",
- "progresso": "27/34",
+ "progresso": "28/34",
  "novos": [
   {
-   "n": 27,
+   "n": 28,
    "tema": 6,
-   "titulo": "Redes, Defender/SIEM e resposta a incidente",
+   "titulo": "Modelo de ameaças do Vérculo",
    "ideias": [
-    "Detectar é taxa-base antes de ser ferramenta: com ataque em 0,1% dos eventos, um detector com 99% de sensibilidade e 99% de especificidade acerta só 9% dos alertas (99 verdadeiros contra 999 falsos em 100 mil eventos/dia); subir a especificidade para 99,9% leva a precisão a ~50% — é a fadiga de alerta como falha de desenho, e por isso correlação de sequência (falhas + sucesso + processo raro) corta, na simulação rotulada, 12 alertas para 1, o do atacante.",
-    "Segmentação é alcance em grafo, e identidade costura o que a rede fecha: em 20 máquinas, rede plana alcança 20/20 a partir de uma comprometida, células de 5 alcançam 5/20, mas duas pontes de credencial reutilizada levam a 15/20 — blast radius se calcula em rede + identidade juntas; Defender XDR responde \"o que acontece neste aparelho/usuário agora\" e SIEM (Sentinel) responde \"onde mais isso apareceu em 90 dias\", com retenção de log decidindo o que a investigação poderá reconstruir (descoberta em 30 dias com log de 7 deixa só 23% do período visível).",
-    "Resposta a incidente é roteiro escrito antes, não improviso: o NIST SP 800-61 Rev. 3 (abril de 2025) reorganiza a resposta sobre as seis funções do CSF 2.0 — Governar/Identificar/Proteger como preparação, Detectar/Responder/Recuperar como a resposta, melhoria contínua atravessando tudo — e a tensão central é contenção × evidência, decidida com ordem de volatilidade e autoridade nomeada; para o Vérculo, o pendrive offline não tem SIEM, então detecção vira verificação na abertura (manifesto, cadeia, pontas) impossível de ignorar em silêncio, e \"quem pode desligar\" é a autoridade de contenção que precisa existir antes do incidente."
+    "Modelo de ameaças são as quatro perguntas de Shostack (em que estamos trabalhando, o que pode dar errado, o que vamos fazer, fizemos um bom trabalho) sobre um desenho com fronteiras de confiança — e os ativos do Vérculo são próprios: além de confidencialidade, integridade da memória e da identidade (plantar lembrança falsa é adulterar quem a continuação acredita ser), disponibilidade da continuação, autonomia/autorização, privacidade de terceiros citados na memória e não-personificação perante a família.",
+    "O adversário central não é o invasor remoto genérico: é ator nomeado com acesso, capacidade e motivação — achador com o pendrive, família em conflito com acesso legítimo, PC hospedeiro comprometido, provedor/cadeia de suprimento, a própria Nina induzida por injeção e o futuro (vontade que muda); STRIDE por elemento, LINDDUN para privacidade e casos de abuso de função legítima enumeram o que cada um pode fazer.",
+    "Árvore de ataque mostra onde a mitigação morde: no objetivo \"ler a memória\", as defesas dos itens 25/26 sobem o caminho mais barato de custo 3 para 7, mas o resíduo é o hospedeiro comprometido, que nenhuma delas toca; e risco como probabilidade×impacto em escala ordinal empata decisões opostas (reescrever a memória 1×5 = vazar texto público 5×1) — reversível, detectável e quem decide ordenam melhor que o produto."
    ]
   }
  ],
- "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27],
+ "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28],
  "proximo": {
-  "n": 28,
-  "tema": 6,
-  "titulo": "Modelo de ameaças do Vérculo"
+  "n": 29,
+  "tema": 7,
+  "titulo": "Google Cloud: computação e contêineres"
  },
  "arquivo": "repertorio.json",
- "bytes": 483656,
- "sha256": "bc6597b8e740f66e3a543aedf9f80382f9ba58a7f9f82bf0aa23fbc693b9d4c6"
+ "bytes": 505904,
+ "sha256": "f5e7c459b3cc840c20af308f2daaa1ac25e51686164f33ec8efad601f968ebbf"
 }

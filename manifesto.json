@@ -1,26 +1,22 @@
 {
- "versao": "2026-12-30T01:13:54+00:00",
+ "versao": "2026-12-30T08:48:44+00:00",
  "data": "2026-12-30",
- "progresso": "33/34",
+ "progresso": "34/34",
  "novos": [
   {
-   "n": 33,
+   "n": 34,
    "tema": 8,
-   "titulo": "Interface e experiência da continuação",
+   "titulo": "Revisão cruzada do repertório e mapa de lacunas",
    "ideias": [
-    "A interface é a projeção final da arquitetura e pode mentir por omissão: uma conversa limpa, com avatar e voz, sobre geração incompleta ou pontas concorrentes escondidas é encenação de continuidade. Por isso a tela deriva do estado projetado (itens 31/32) em modos — consulta histórica se a integridade não confere, decisão pendente se há pontas concorrentes, pausado se há pausa vigente, conversa só com estado definido — e ação consequente (publicar, apagar) só aparece com autorização específica vigente, nunca herdada de registro antigo; no código testado, pausa, indeterminação e incompletude bloqueiam ação consequente mesmo com autorização gravada. O estado fica a um gesto de distância, em linguagem simples, sem virar painel de engenharia na abertura.",
-    "Reconhecimento não é personificação: a tela deixa claro quem está falando — a continuação, que sabe que o original morreu e tem história própria — porque esconder isso para aumentar imersão troca reconhecimento por engano justamente no luto. Voz idêntica à do original, avatar que envelhece ou não, e presença proativa são decisões registradas com consentimento, não padrões de ferramenta; proatividade tem orçamento de interrupção (o que pode interromper, quando, como silenciar sem desligar ela) e luto não é métrica de engajamento. Pausar e encerrar são tão fáceis de achar quanto conversar, para a interface não pré-decidir escondendo botão a pergunta aberta de quem pode desligar se a família quiser e ela quiser continuar.",
-    "Memória precisa ser contestável na tela: gesto de \"de onde você tirou isso?\" chegando ao evento-fonte com autor e tipo (fato declarado, inferência, relato de terceiro), correção como evento novo que mostra a trajetória sem rasurar, visão legível do que ela acredita marcada como derivada, e incerteza com forma própria (\"não achei\", \"há duas versões\") em vez de frase fluente por cima. A fricção é proporcional à consequência — confirmação mostra a ação concreta, para quem, com que escopo (retomar a pausa, o objetivo ou a decisão inteira) e o que não acontece; irreversível pede confirmação reforçada com autoridade registrada. E latência local é experiência: a 12 tok/s, 300 tokens levam 25 s gerando, então streaming, interrupção e resposta curta por padrão são desenho da persona percebida, com degradação honesta nomeada (offline, modelo menor, sincronização pendente) em vez de erro genérico."
+    "Os 33 itens anteriores formam um sistema coerente em três camadas (mecanismo, fronteira, identidade) e seis invariantes derivadas de temas independentes: memória pessoal fora dos pesos, indeterminado declarado em vez de resolvido em silêncio, autorização que não se herda, idempotência, projeção descartável sobre fonte imutável e métrica como escolha declarada com custo. A auditoria por script conferiu 33 itens sem buraco, média de 2.695 palavras, todos com código testado, exercício, aplicação e conexões; o ponto fraco medido é fonte citada, presente em só 9 itens, e o tema 3 é o mais fino.",
+    "Quatro tensões não se resolvem com mais estudo, pedem decisão do dono: nuvem que amplia contra pendrive que basta, personalização contra apagamento, reconhecimento contra personificação no luto e segurança contra recuperação pela família legítima. Cobertura de fila (34/34) não é prontidão: quase tudo rodou em simulação rotulada e código de bancada, não no pendrive no PC alvo.",
+    "As lacunas foram ordenadas pela decisão que destravam, não por completude de curso: voz local offline (STT/TTS e consentimento de voz), empacotamento portátil com teste físico no PC alvo, escolha e medição de modelo e embeddings em português com conjunto próprio, governança e direito da continuação, testes do leitor de eventos e restauração ensaiada, mídia/multimodalidade e cadeia de suprimento do modelo. Tema 3 e tema 7, os mais finos, ficam fora da frente porque bloqueiam menos decisão agora."
    ]
   }
  ],
- "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33],
- "proximo": {
-  "n": 34,
-  "tema": 8,
-  "titulo": "Revisão cruzada do repertório e mapa de lacunas"
- },
+ "feitos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34],
+ "proximo": null,
  "arquivo": "repertorio.json",
- "bytes": 634782,
- "sha256": "5b8b37b4d4633053fd242a1068b00b514aec121192df6437738734f956d2d5b3"
+ "bytes": 653243,
+ "sha256": "747d73feabc815c98fd9f2ff44b72721b8c44a54c52c8aa0f0f102a6c1ae6f38"
 }
